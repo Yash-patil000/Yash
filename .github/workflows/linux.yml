@@ -1,0 +1,33 @@
+
+name: Self Hosted Runner Test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on:
+      - self-hosted
+      - unnatikucl
+
+    steps:
+      - name: Welcome
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Check Linux System
+        run: uname -a
+
+      - name: Check Date
+        run: date
+
+      - name: Check Disk Space
+        run: df -h
+
+      - name: Check Memory
+        run: free -h
+
+      - name: Success Message
+        run: echo "Self-hosted runner is working successfully!"
