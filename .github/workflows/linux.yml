@@ -16,8 +16,8 @@ jobs:
       - name: Welcome
         run: echo "Hello from GitHub Actions!" > 
       
-      - name: Dir
-        run : mkdir yash
+      - name: check the mem 
+        run : free -m 
 
       - name: Check Linux System
         run: uname -a
