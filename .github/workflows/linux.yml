@@ -11,13 +11,14 @@ jobs:
   test:
     runs-on:
       - self-hosted
+      
 
     steps:
       - name: Welcome
-        run: echo "Hello from GitHub Actions!" > 
-      
-      - name: check the mem 
-        run : free -m 
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Check Linux System
+        run: uname -a
 
       - name: Check Date
         run: date
