@@ -19,9 +19,6 @@ jobs:
       - name: check the mem 
         run : free -m 
 
-      - name: Check Linux System
-        run: uname -a
-
       - name: Check Date
         run: date
 
