@@ -14,7 +14,10 @@ jobs:
 
     steps:
       - name: Welcome
-        run: echo "Hello from GitHub Actions!" > /tmp
+        run: echo "Hello from GitHub Actions!" > 
+      
+      - name: Dir
+        run : mkdir yash
 
       - name: Check Linux System
         run: uname -a
