@@ -24,7 +24,7 @@ jobs:
         run: |
           docker rm -f my-nginx-container || true
           docker run -d \
-            --name my-nginx-container \
+            --name nginx-container \
             -p 8080:80 \
             my-nginx-app:latest
 
