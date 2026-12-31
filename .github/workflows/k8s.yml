@@ -1,0 +1,33 @@
+
+name: Kubernetes Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on:
+      - self-hosted
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Kubernetes Connection
+        run: |
+          kubectl version --client
+          kubectl get nodes
+
+      - name: Deploy NGINX
+        run: |
+          kubectl apply -f k8s/nginx.yaml
+
+      - name: Verify Deployment
+        run: |
+          kubectl rollout status deployment/nginx-deployment
+          kubectl get deployments
+          kubectl get pods -o wide
+          kubectl get services
